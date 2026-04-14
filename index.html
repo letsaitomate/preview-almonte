@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Almonte Restaurante | Cocina Argentina en Palermo Soho, Buenos Aires</title>
+  <meta name="description" content="Almonte — restaurante en Palermo Soho con los mejores sabores de la cocina argentina. Ambiente íntimo, vinos seleccionados y menú de autor. Reservá tu mesa.">
+  <meta property="og:title" content="Almonte | Restaurante — Palermo Soho, Buenos Aires">
+  <meta property="og:description" content="Cocina argentina de autor en Palermo Soho. Ambiente íntimo, carta de vinos y experiencia gastronómica única.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://preview-almonte.netlify.app">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Almonte",
+    "description": "Restaurante de cocina argentina en Palermo Soho, Buenos Aires. Menú de autor, vinos seleccionados.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Bonpland 1939",
+      "addressLocality": "Palermo",
+      "addressRegion": "Buenos Aires",
+      "addressCountry": "AR"
+    },
+    "telephone": "+54 11 4773-7070",
+    "servesCuisine": "Argentina",
+    "priceRange": "$$",
+    "openingHours": ["Tu-Su 12:30-16:00", "Tu-Su 20:00-23:30"]
+  }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #8B1A3A;
+      --primary-dark: #6B1330;
+      --primary-light: #C4294F;
+      --gold: #C9A84C;
+      --dark: #0F0A0C;
+      --dark-2: #1A1215;
+      --dark-3: #231820;
+      --text: #EDE8E6;
+      --text-muted: #9A8890;
+      --radius: 6px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Georgia', serif; background: var(--dark); color: var(--text); line-height: 1.8; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(15,10,12,0.96); backdrop-filter: blur(8px);
+      padding: 1.2rem 2rem; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(139,26,58,0.3);
+    }
+    .nav-logo { font-size: 1.3rem; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+    .nav-cta {
+      background: var(--primary); color: #fff; padding: 0.55rem 1.3rem;
+      border-radius: var(--radius); text-decoration: none; font-size: 0.9rem;
+      font-family: sans-serif; font-weight: 600; transition: background 0.2s; letter-spacing: 0.5px;
+    }
+    .nav-cta:hover { background: var(--primary-dark); }
+
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 8rem 2rem 5rem;
+      background: linear-gradient(160deg, #1A0808 0%, #0F0A0C 50%, #180D10 100%);
+      position: relative;
+    }
+    .hero-ornament { font-size: 1rem; letter-spacing: 6px; color: var(--gold); opacity: 0.6; margin-bottom: 1.5rem; }
+    .hero h1 {
+      font-size: clamp(3rem, 9vw, 6rem); color: #fff; line-height: 1.05;
+      margin-bottom: 1.2rem; letter-spacing: -2px;
+    }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero-tagline { font-size: 1.1rem; color: var(--text-muted); max-width: 480px; margin: 0 auto 1.5rem; font-family: sans-serif; font-weight: 300; letter-spacing: 0.5px; }
+    .hero-divider { width: 60px; height: 1px; background: var(--gold); margin: 1.5rem auto; }
+    .hero-info { font-family: sans-serif; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2.5rem; }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--primary); color: #fff; padding: 1rem 2.2rem;
+      border-radius: var(--radius); text-decoration: none; font-size: 0.95rem;
+      font-family: sans-serif; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: transform 0.2s, background 0.2s; box-shadow: 0 4px 20px rgba(139,26,58,0.4);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-gold {
+      background: transparent; color: var(--gold); padding: 1rem 2.2rem;
+      border-radius: var(--radius); text-decoration: none; font-size: 0.95rem;
+      font-family: sans-serif; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      border: 1px solid var(--gold); transition: background 0.2s;
+    }
+    .btn-gold:hover { background: rgba(201,168,76,0.1); }
+
+    .section-wide { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+    .section-label { font-family: sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); color: #fff; margin-bottom: 1.5rem; line-height: 1.2; }
+    .section-text { color: var(--text-muted); font-size: 1rem; max-width: 600px; line-height: 1.9; }
+
+    .carta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
+    .carta-section { border-top: 1px solid rgba(201,168,76,0.3); padding-top: 1.5rem; }
+    .carta-cat { font-family: sans-serif; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+    .carta-item { padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .carta-nombre { font-size: 1rem; color: #fff; }
+    .carta-desc { font-family: sans-serif; font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem; }
+    .carta-precio { font-family: sans-serif; font-size: 0.9rem; color: var(--gold); white-space: nowrap; }
+
+    .ambiente-bg { background: var(--dark-2); }
+    .ambiente-inner { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+    .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+    @media(max-width:600px) { .galeria { grid-template-columns: 1fr 1fr; } }
+    .galeria-item {
+      background: var(--dark-3); border-radius: var(--radius); aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center; font-size: 2.5rem;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .testimonios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .testimonio-card {
+      background: var(--dark-2); border-radius: var(--radius); padding: 2rem;
+      border: 1px solid rgba(201,168,76,0.15); position: relative;
+    }
+    .testimonio-card::before { content: '"'; font-size: 4rem; color: var(--gold); opacity: 0.15; position: absolute; top: 0.5rem; left: 1rem; font-family: serif; line-height: 1; }
+    .testimonio-stars { color: var(--gold); margin-bottom: 1rem; }
+    .testimonio-text { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.2rem; font-style: italic; line-height: 1.8; }
+    .testimonio-author { font-family: sans-serif; font-size: 0.82rem; color: #fff; }
+
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; align-items: start; }
+    @media(max-width:700px) { .location-grid { grid-template-columns: 1fr; } }
+    .map-frame {
+      border-radius: var(--radius); overflow: hidden; height: 300px;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; }
+    .info-block { margin-bottom: 1.5rem; }
+    .info-block strong { color: var(--gold); font-family: sans-serif; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+    .info-block p { font-family: sans-serif; color: var(--text-muted); font-size: 0.95rem; }
+
+    .reserva-section { background: linear-gradient(135deg, #1A0808, #0F0A0C); text-align: center; padding: 6rem 2rem; }
+    .reserva-section h2 { font-size: clamp(2rem, 5vw, 3.5rem); color: #fff; margin-bottom: 1rem; }
+    .reserva-section p { color: var(--text-muted); font-family: sans-serif; margin-bottom: 2rem; }
+    .reserva-phone { font-size: 1.8rem; color: var(--gold); font-family: sans-serif; margin-bottom: 2rem; display: block; text-decoration: none; }
+    .reserva-phone:hover { color: #fff; }
+
+    footer {
+      background: #080508; padding: 2rem; text-align: center;
+      font-family: sans-serif; font-size: 0.85rem; color: var(--text-muted);
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    .wa-float {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 200;
+      background: #25D366; width: 58px; height: 58px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5); text-decoration: none;
+      font-size: 1.6rem;
+    }
+    @media(min-width:768px) { .wa-float { display: none; } }
+
+    .promo { background: var(--primary); text-align: center; padding: 0.8rem 1.5rem; font-family: sans-serif; font-size: 0.9rem; color: #fff; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<div class="promo">🍷 Esta es una vista previa de tu sitio web. Sin costo. Contactanos para activarlo.</div>
+
+<nav>
+  <div class="nav-logo">Almonte</div>
+  <a href="tel:+541147737070" class="nav-cta">Reservar Mesa</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-ornament">— · — · —</div>
+  <h1>Sabor argentino<br>en el corazón de<br><em>Palermo</em></h1>
+  <p class="hero-tagline">Cocina de autor, vinos seleccionados y el ambiente perfecto para cada ocasión.</p>
+  <div class="hero-divider"></div>
+  <p class="hero-info">📍 Bonpland 1939, Palermo Soho · Buenos Aires</p>
+  <div class="hero-ctas">
+    <a href="tel:+541147737070" class="btn-primary">🍽️ Reservar Mesa</a>
+    <a href="https://wa.me/541147737070" target="_blank" class="btn-gold">💬 WhatsApp</a>
+  </div>
+</section>
+
+<div class="section-wide" id="nosotros">
+  <div class="section-label">Nuestra filosofía</div>
+  <h2 class="section-title">La cocina argentina<br>contada con pasión</h2>
+  <p class="section-text">
+    En Almonte creemos que la buena mesa es un ritual. Nuestra propuesta nace de los mejores
+    ingredientes locales, técnicas cuidadas y la convicción de que cada plato debe contar una
+    historia. Ubicados en el histórico barrio de Palermo Soho, te invitamos a descubrir
+    una cocina honesta, sabrosa y con identidad propia.
+  </p>
+</div>
+
+<div class="ambiente-bg">
+  <div class="ambiente-inner" id="carta">
+    <div class="section-label">Nuestra carta</div>
+    <h2 class="section-title">Menú de la Casa</h2>
+    <div class="carta-grid">
+      <div class="carta-section">
+        <div class="carta-cat">Entradas</div>
+        <div class="carta-item">
+          <div><div class="carta-nombre">Burrata con tomate</div><div class="carta-desc">Burrata fresca, cherry confitados, albahaca y aceite de oliva extra virgen</div></div>
+          <div class="carta-precio">$4.200</div>
+        </div>
+        <div class="carta-item">
+          <div><div class="carta-nombre">Empanadas de la casa</div><div class="carta-desc">Cuatro unidades: carne, pollo, caprese y humita con kümmel</div></div>
+          <div class="carta-precio">$3.800</div>
+        </div>
+        <div class="carta-item">
+          <div><div class="carta-nombre">Tabla de fiambres</div><div class="carta-desc">Selección de embutidos artesanales, quesos y encurtidos de la casa</div></div>
+          <div class="carta-precio">$5.500</div>
+        </div>
+      </div>
+      <div class="carta-section">
+        <div class="carta-cat">Platos principales</div>
+        <div class="carta-item">
+          <div><div class="carta-nombre">Entraña a la parrilla</div><div class="carta-desc">Corte premium de entraña con chimichurri casero y papas rústicas</div></div>
+          <div class="carta-precio">$8.900</div>
+        </div>
+        <div class="carta-item">
+          <div><div class="carta-nombre">Pasta fresca del día</div><div class="carta-desc">Elaborada en el momento con salsas según temporada</div></div>
+          <div class="carta-precio">$6.800</div>
+        </div>
+        <div class="carta-item">
+          <div><div class="carta-nombre">Risotto de hongos</div><div class="carta-desc">Arroz arborio, mix de hongos y queso parmesano con trufa negra</div></div>
+          <div class="carta-precio">$7.200</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-wide">
+  <div class="section-label">Ambiente</div>
+  <h2 class="section-title">Un espacio para cada momento</h2>
+  <p class="section-text">Nuestro salón fue diseñado para el encuentro. Ideal para cenas románticas, reuniones de amigos o celebraciones especiales.</p>
+  <div class="galeria">
+    <div class="galeria-item">🍷</div>
+    <div class="galeria-item">🥩</div>
+    <div class="galeria-item">🌿</div>
+    <div class="galeria-item">🍝</div>
+    <div class="galeria-item">🕯️</div>
+    <div class="galeria-item">🥂</div>
+  </div>
+</div>
+
+<div class="ambiente-bg">
+  <div class="ambiente-inner">
+    <div class="section-label">Opiniones</div>
+    <h2 class="section-title">Lo que dicen nuestros comensales</h2>
+    <div class="testimonios-grid">
+      <div class="testimonio-card">
+        <div class="testimonio-stars">★★★★★</div>
+        <p class="testimonio-text">"Una experiencia gastronómica única en Palermo. Los platos son creativos sin perder la esencia argentina. El vino que recomendaron fue perfecto. Volvemos seguro."</p>
+        <div class="testimonio-author">— Valentina M. · Google</div>
+      </div>
+      <div class="testimonio-card">
+        <div class="testimonio-stars">★★★★★</div>
+        <p class="testimonio-text">"La entraña estaba en su punto exacto y el chimichurri de la casa es de otro nivel. El ambiente es cálido e íntimo, perfecto para una cena especial."</p>
+        <div class="testimonio-author">— Rodrigo B. · Google</div>
+      </div>
+      <div class="testimonio-card">
+        <div class="testimonio-stars">★★★★★</div>
+        <p class="testimonio-text">"Fui por primera vez y me enamoré del lugar. La pasta fresca del día fue increíble y el servicio muy atento. Palermo tiene un nuevo favorito."</p>
+        <div class="testimonio-author">— Sofía A. · Google</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-wide" id="ubicacion">
+  <div class="section-label">Dónde encontrarnos</div>
+  <h2 class="section-title">Reservas y Ubicación</h2>
+  <div class="location-grid">
+    <div class="map-frame">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.2!2d-58.4280!3d-34.5872!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzTCsDM1JzEzLjkiUyA1OMKwMjUnNDAuOCJX!5e0!3m2!1ses!2sar!4v1"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <div>
+      <div class="info-block">
+        <strong>Dirección</strong>
+        <p>Bonpland 1939, Palermo Soho<br>Buenos Aires, Argentina</p>
+      </div>
+      <div class="info-block">
+        <strong>Teléfono</strong>
+        <p><a href="tel:+541147737070" style="color:var(--gold); text-decoration:none">+54 11 4773-7070</a></p>
+      </div>
+      <div class="info-block">
+        <strong>Horarios</strong>
+        <p>Martes a Domingo<br>Almuerzo: 12:30 – 16:00<br>Cena: 20:00 – 23:30<br>Lunes: Cerrado</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="reserva-section">
+  <div class="section-label">Reservas</div>
+  <h2>¿Listo para visitarnos?</h2>
+  <p>Llamanos o escribinos por WhatsApp para asegurar tu mesa</p>
+  <a href="tel:+541147737070" class="reserva-phone">+54 11 4773-7070</a>
+  <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+    <a href="tel:+541147737070" class="btn-primary">📞 Llamar ahora</a>
+    <a href="https://wa.me/541147737070?text=Hola!%20Quisiera%20hacer%20una%20reserva%20en%20Almonte" target="_blank" class="btn-gold">💬 Escribir por WhatsApp</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Almonte · Bonpland 1939, Palermo Soho, Buenos Aires</p>
+  <p style="margin-top:0.5rem">Sitio web creado por <a href="#">LandingLocal.ar</a></p>
+</footer>
+
+<a href="https://wa.me/541147737070?text=Hola!%20Quisiera%20hacer%20una%20reserva%20en%20Almonte" class="wa-float" target="_blank">💬</a>
+
+</body>
+</html>
